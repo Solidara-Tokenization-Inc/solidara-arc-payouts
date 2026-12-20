@@ -23,8 +23,11 @@ Planned (grant milestones):
 
 | What | Address / tx |
 |---|---|
-| RWA token "Solidara Harbor Street" (SHS) | see `deployments-arc-testnet.env` and the explorer links below |
-| SolidaraPayouts | see `deployments-arc-testnet.env` |
+| RWA token "Solidara Harbor Street" (SHS), source verified | [0xe04534850F5A562F63D3eFD24D8D1A143420235B](https://explorer.testnet.arc.io/address/0xe04534850F5A562F63D3eFD24D8D1A143420235B) |
+| SolidaraPayouts, source verified | [0x545aD19D3fE4D2c83D70367bFAbcBB9b78297670](https://explorer.testnet.arc.io/address/0x545aD19D3fE4D2c83D70367bFAbcBB9b78297670) |
+| Round 1 deposit (3.00 USDC) | [0x42d628d239117472ac54e650210b8bd01d36a6ed05585661bee330ca1f2ae15e](https://explorer.testnet.arc.io/tx/0x42d628d239117472ac54e650210b8bd01d36a6ed05585661bee330ca1f2ae15e) |
+| Alice claims 1.80 USDC | [0x13d9d988d187c7f03c85ff8d7a0e3d805ed24e9f9a98f03e16e2e90cc70c2f17](https://explorer.testnet.arc.io/tx/0x13d9d988d187c7f03c85ff8d7a0e3d805ed24e9f9a98f03e16e2e90cc70c2f17) |
+| Push: Carol 0.30 USDC, frozen Bob skipped | [0xc5001b7dfce3ea1c76328c325196a6d7590f11de92ed466b6695695ff2171e20](https://explorer.testnet.arc.io/tx/0xc5001b7dfce3ea1c76328c325196a6d7590f11de92ed466b6695695ff2171e20) |
 
 Explorer: https://explorer.testnet.arc.io. Running the demo script prints every transaction hash.
 

@@ -46,9 +46,13 @@ send "$USDC" "approve(address,uint256)" "$PAYOUTS" 3000000 --private-key "$DEPLO
 send "$PAYOUTS" "deposit(uint256,string)" 3000000 "December rent" --private-key "$DEPLOYER_PK"
 for n in alice bob carol; do v=${n^^}; a=${!v}; echo "$n can claim $(usdc "$(cast call "$PAYOUTS" 'claimable(address)(uint256)' "$a" --rpc-url "$RPC")")"; done
 
+bal() { cast call "$USDC" 'balanceOf(address)(uint256)' "$1" --rpc-url "$RPC" | awk '{print $1}'; }
+got() { python3 -c "print(f'{($2-$1)/1e6:+,.2f} USDC')"; }
+
 say "4. alice claims from her own wallet"
+A0=$(bal "$ALICE")
 send "$PAYOUTS" "claim()" --private-key "$ALICE_PK"
-echo "alice USDC now: $(usdc "$(cast call "$USDC" 'balanceOf(address)(uint256)' "$ALICE" --rpc-url "$RPC")")"
+echo "alice received $(got "$A0" "$(bal "$ALICE")") (her claim; gas is paid in USDC too, a fraction of a cent)"
 
 say "5. bob is frozen: the contract refuses his claim"
 send "$TOKEN" "setFrozen(address,bool)" "$BOB" true --private-key "$DEPLOYER_PK"
@@ -58,9 +62,10 @@ if echo "$OUT" | grep -q "${SEL#0x}"; then echo "claim refused on chain: HolderF
 echo "bob still owed: $(usdc "$(cast call "$PAYOUTS" 'claimable(address)(uint256)' "$BOB" --rpc-url "$RPC")")"
 
 say "6. issuer pushes to [bob, carol]: bob is skipped, carol is paid"
+B0=$(bal "$BOB"); C0=$(bal "$CAROL")
 send "$PAYOUTS" "push(address[])" "[$BOB,$CAROL]" --private-key "$DEPLOYER_PK"
-echo "carol USDC now: $(usdc "$(cast call "$USDC" 'balanceOf(address)(uint256)' "$CAROL" --rpc-url "$RPC")")"
-echo "bob USDC now:   $(usdc "$(cast call "$USDC" 'balanceOf(address)(uint256)' "$BOB" --rpc-url "$RPC")") (only his gas top-up; his 0.90 stays reserved)"
+echo "carol received $(got "$C0" "$(bal "$CAROL")")"
+echo "bob received   $(got "$B0" "$(bal "$BOB")") (frozen: skipped; his 0.90 stays reserved for him)"
 echo "pool left:      $(usdc "$(cast call "$PAYOUTS" 'pool()(uint256)' --rpc-url "$RPC")")"
 printf '\nTOKEN=%s\nPAYOUTS=%s\n' "$TOKEN" "$PAYOUTS" > deployments-arc-testnet.env
 echo "saved deployments-arc-testnet.env"
