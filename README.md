@@ -1,6 +1,6 @@
-# Solidara Payouts on Arc
+# Solidara Payouts on Arc and Arbitrum (testnet)
 
-**USDC payouts for tokenized real-world assets, on Arc.** An issuer funds a payout round (rent, interest, dividends) with **one USDC transfer**. Every verified, unfrozen holder can then claim their pro-rata share. A frozen or no-longer-verified wallet can't collect, and what it earned stays reserved for it.
+**USDC payouts for tokenized real-world assets, on Arc and Arbitrum test networks.** An issuer funds a payout round (rent, interest, dividends) with **one USDC transfer**. Every verified, unfrozen holder can then claim their pro-rata share. A frozen or no-longer-verified wallet can't collect, and what it earned stays reserved for it.
 
 There's no snapshot, no Merkle tree and no loop over holders. The payouts contract sees every balance change through the token's hook, so a round is shared by exactly the wallets holding at that moment.
 
@@ -16,7 +16,7 @@ This is the Arc port of [Solidara Payouts on Stellar](https://github.com/Solidar
 Planned (grant milestones):
 - **Circle Wallets** (passkey smart accounts): `claim()` already works for any `msg.sender`, including a smart account.
 - **Paymaster:** holders claim without holding gas.
-- **CCTP V2 and Gateway:** issuers fund rounds with USDC from other chains.
+- **CCTP V2 and Gateway:** issuers fund rounds with USDC from other chains. CCTP V2 works today as a testnet script (Arc to Arbitrum Sepolia, below); planned: built into the issuer flow, plus Gateway.
 - **EURC:** euro payouts.
 
 ## Live on Arc testnet (chain 5042002)
@@ -30,6 +30,22 @@ Planned (grant milestones):
 | Push: Carol 0.30 USDC, frozen Bob skipped | [0xc5001b7dfce3ea1c76328c325196a6d7590f11de92ed466b6695695ff2171e20](https://explorer.testnet.arc.io/tx/0xc5001b7dfce3ea1c76328c325196a6d7590f11de92ed466b6695695ff2171e20) |
 
 Explorer: https://explorer.testnet.arc.io. Running the demo script prints every transaction hash.
+
+## Live on Arbitrum Sepolia (chain 421614)
+
+The same two contracts, unchanged, with Circle's test USDC (`0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d`). The issuer's USDC came from Arc testnet over **CCTP V2**: burned on Arc, minted on Arbitrum.
+
+| What | Address / tx |
+|---|---|
+| RWA token "Solidara Harbor Street" (SHS), source verified | [0xB99157f61844bDD368f73e2dbab02085C4E51579](https://sepolia.arbiscan.io/address/0xB99157f61844bDD368f73e2dbab02085C4E51579) |
+| SolidaraPayouts, source verified | [0xb61FC46dd18855808cc8e8350f140001711DfAdc](https://sepolia.arbiscan.io/address/0xb61FC46dd18855808cc8e8350f140001711DfAdc) |
+| CCTP burn on Arc (3.00 USDC) | [0x52a3f2121142dd971647d971df2360c92df12eb74f3e1f53c346b68bb47160d4](https://explorer.testnet.arc.io/tx/0x52a3f2121142dd971647d971df2360c92df12eb74f3e1f53c346b68bb47160d4) |
+| CCTP mint on Arbitrum Sepolia | [0x483d861fe938215a1e857148838c16324fff7dc9f00f4e9c1552552126ef291c](https://sepolia.arbiscan.io/tx/0x483d861fe938215a1e857148838c16324fff7dc9f00f4e9c1552552126ef291c) |
+| Round 1 deposit (3.00 USDC) | [0xddd3e1fbc5363337b38a57f3641d1d245561364bec7a3dd84c3569ed7125d1b1](https://sepolia.arbiscan.io/tx/0xddd3e1fbc5363337b38a57f3641d1d245561364bec7a3dd84c3569ed7125d1b1) |
+| Alice claims 1.80 USDC | [0xed7142da760e7e6882132dabe31a959e8b3335c4a91e731c8284544c645f9542](https://sepolia.arbiscan.io/tx/0xed7142da760e7e6882132dabe31a959e8b3335c4a91e731c8284544c645f9542) |
+| Push: Carol 0.30 USDC, frozen Bob skipped | [0xca6cea5760446058065174f0db40473f4e9bdb9eb4a8e802fb54165a148839c9](https://sepolia.arbiscan.io/tx/0xca6cea5760446058065174f0db40473f4e9bdb9eb4a8e802fb54165a148839c9) |
+
+Run it again: `./script/fund-arbitrum-sepolia-cctp.sh`, then `./script/demo-arbitrum-sepolia.sh`, with the same four keys as the Arc demo. The issuer needs test USDC on Arc and a little ETH on Arbitrum Sepolia, where gas is paid in ETH.
 
 ## How it works
 
